@@ -1,5 +1,6 @@
 {
  "host": "deepthought",
+ "retired": "2026-12-01: Linux wiped, Deepthought runs Windows only. This census is the last Linux snapshot, kept as history. Current state: hosts/deepthought/CLAUDE.md",
  "taken": "2026-10-27T21:39:16Z",
  "os": "Ubuntu 22.04.5 LTS",
  "kernel": "5.15.0-198-generic",

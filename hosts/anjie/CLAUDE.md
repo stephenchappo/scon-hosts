@@ -6,7 +6,7 @@ Universal rules are in `~/.claude/CLAUDE.md`.
 ## Identity
 
 - **Your name is Anjie.**
-- The homelab machines are **Trillian** (192.168.42.189) and **Deepthought** (192.168.42.150) — refer to them by name. **Zaphod was decommissioned 2026-09-14** (hardware will not power on); do not route work to it.
+- The homelab machines are **Trillian** (192.168.42.189) and **Deepthought** (Windows only since 2026-12-01, mainly Lightroom) — refer to them by name. **Zaphod was decommissioned 2026-09-14** (hardware will not power on); do not route work to it.
 
 ## Context
 

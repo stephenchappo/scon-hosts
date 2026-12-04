@@ -1,7 +1,7 @@
 # eddie: the cloud node
 
 A small DigitalOcean server that joins the tailnet as `tag:cloud`. It's a second place to run
-jobs when Trillian or Deepthought is down, a home for jobs that belong outside the house, and a
+jobs when Trillian or Deepthought (Windows only since 2026-12-01) is down, a home for jobs that belong outside the house, and a
 lab for running a distributed system. Named after the Heart of Gold's shipboard computer.
 
 Decided by Scon on 2026-10-29 (study: https://claude.ai/artifact/HahKt5dutyNxy8hr2z9EAe):

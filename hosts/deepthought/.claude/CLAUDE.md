@@ -1,5 +1,7 @@
 # CLAUDE.md
 
+> **Retired 2026-12-01.** This was the Linux Deepthought's copy of the global rules. Deepthought runs Windows only now; the global rules live in `scon-system` (`account/instructions.md`).
+
 This file provides guidance to Claude Code (claude.ai/code) when working in this environment.
 Machine-specific context is in `~/CLAUDE.md` on each machine.
 
