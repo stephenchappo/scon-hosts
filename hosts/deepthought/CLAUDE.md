@@ -1,6 +1,16 @@
 # CLAUDE.md — deepthought
 
-Machine-specific context for deepthought (Dell G7 laptop, AI inference + homelab server).
+Machine-specific context for deepthought (Dell G16 7630 laptop).
+
+> [!warning] Deepthought runs Windows only since 2026-12-01
+> Scon replaced Ubuntu with Windows on 2026-12-01. There is no Linux and no dual boot. Everything below about systemd units, timers, cron, Docker stacks under `/srv/docker/deepthought/`, NFS mounts, `gpu-mode`, the GPU lock files, Alloy/journald and `~/work` describes the **retired Linux setup** and is kept only as history.
+>
+> **What Deepthought is now:** the same Dell G16 7630 (i9-13900HX, 32 GB, RTX 4070 Laptop 8 GB) running Windows, mainly for Lightroom.
+> - **Ollama** on Windows, port 11434, open to the tailnet only, and **Syncthing** as a Windows service for phone photos to Marvin: chosen 2026-12-02, steps in the Systems project file `systems/deepthought-windows/windows-setup.md`. Not confirmed done yet (Your Move card `systems-deepthought-windows-setup`).
+> - **Vaults:** git clones in `%USERPROFILE%\work`, synced by the "Scon vault sync" scheduled task every 5 minutes (scon-hosts PR #13, `hosts/deepthought/windows/`). The personal vault is unlocked by Scon with cppcryptfs.
+> - **Tailnet:** joined as `deepthought-1` (100.84.235.72), to be renamed `deepthought` and tagged `tag:server`.
+> - **Logs:** no Alloy on Windows yet, so nothing from Deepthought reaches Loki.
+> - **Gone with Linux:** n8n, ntfy and homelab-notify, Navidrome, Snapcast and Spotify Connect, the speech server, ComfyUI, the photo tagger, Vault Graph, Lecturn batch runs, the overnight model screen, gpu-mode, Open WebUI, LibreChat, the Agentic Pipeline, Sony camera ingest and the Claude Code Remote Control service. Their Linux-era data is in `/marvin/Backups/deepthought` (newest 2026-11-29; don't prune it, B2 mirrors deletions).
 Universal rules are in `~/.claude/CLAUDE.md`.
 
 ## Identity

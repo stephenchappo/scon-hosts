@@ -1,5 +1,7 @@
 # host-config — what this machine looked like
 
+> **Retired 2026-12-01.** Deepthought runs Windows only now, so this capture stopped. It is the last record of the Linux host and is kept as history. Current state: `hosts/deepthought/CLAUDE.md`.
+
 Captured automatically by `capture-host-config.sh`, daily at 00:45.
 Plan: **[[Homelab - Backup & DR Strategy (v0)]] §4b** (Tier 2b), checklist A8.
 

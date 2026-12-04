@@ -1,6 +1,6 @@
 # scon-hosts
 
-Host config for Anjie, Trillian and Deepthought in one repo (round 4 decision: the `*-home` repos and `anjie-bin` merge into one hosts repo). Built at greenfield build step 3 on 2026-10-27.
+Host config for Anjie, Trillian and Deepthought in one repo (Deepthought runs Windows only since 2026-12-01: `hosts/deepthought/` holds the retired Linux config as history) (round 4 decision: the `*-home` repos and `anjie-bin` merge into one hosts repo). Built at greenfield build step 3 on 2026-10-27.
 
 | Folder | Copied from | Commit |
 |---|---|---|
