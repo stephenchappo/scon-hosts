@@ -29,15 +29,23 @@ foreach ($v in $Vaults) {
     if ((Test-Path "$gitdir\index.lock") -or (Test-Path "$gitdir\rebase-merge") -or (Test-Path "$gitdir\rebase-apply")) {
         Log warn "$v busy (lock or rebase in progress), skipped"; continue
     }
+    # A path Windows can't hold (e.g. a colon in a name) shows up as a deletion after a pull.
+    # Never commit that: stop syncing this vault and say so.
+    $deleted = @(git -C $dir status --porcelain | Where-Object { $_ -match '^(D |.D|D.)' }).Count
+    if ($deleted -gt 0 -and $v -ne 'obsidian-personal-enc') {
+        $bad = @(git -C $dir ls-files | Where-Object { $_ -match '[:*?"<>|]' }).Count
+        if ($bad -gt 0) { Log error "$v has $bad path(s) Windows can't check out; not syncing it until they're renamed"; continue }
+    }
     $changed = @(git -C $dir status --porcelain).Count
     if ($changed -gt 0) {
         git -C $dir add -A 2>&1 | Out-Null
         git -C $dir commit -q -m "auto-sync $machine $(Get-Date -Format 'yyyy-MM-dd HH:mm')" 2>&1 | Out-Null
     }
     $out = git -C $dir pull -q --rebase origin main 2>&1
-    if ($LASTEXITCODE -ne 0) {
+    $pullExit = $LASTEXITCODE
+    if ($pullExit -ne 0) {
         git -C $dir rebase --abort 2>&1 | Out-Null
-        Log error "$v pull failed (exit $LASTEXITCODE): conflict or network; local commits kept, nothing pushed"
+        Log error "$v pull failed (exit $pullExit): conflict or network; local commits kept, nothing pushed"
         continue
     }
     $ahead = [int](git -C $dir rev-list --count origin/main..HEAD)
