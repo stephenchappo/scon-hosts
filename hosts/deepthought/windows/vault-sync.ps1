@@ -33,7 +33,7 @@ foreach ($v in $Vaults) {
     # Never commit that: stop syncing this vault and say so.
     $deleted = @(git -C $dir status --porcelain | Where-Object { $_ -match '^(D |.D|D.)' }).Count
     if ($deleted -gt 0 -and $v -ne 'obsidian-personal-enc') {
-        $bad = @(git -C $dir ls-files | Where-Object { $_ -match '[:*?"<>|]' }).Count
+        $bad = @(git -C $dir -c core.quotepath=false ls-files | Where-Object { $_ -match '[:*?"<>|]' }).Count
         if ($bad -gt 0) { Log error "$v has $bad path(s) Windows can't check out; not syncing it until they're renamed"; continue }
     }
     $changed = @(git -C $dir status --porcelain).Count
