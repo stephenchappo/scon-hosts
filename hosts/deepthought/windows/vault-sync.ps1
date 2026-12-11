@@ -3,6 +3,7 @@
 # Per vault: commit local edits, pull --rebase, push. The same idea as Anjie's sync-*-vault.sh crons.
 # obsidian-personal-enc holds gocryptfs ciphertext only; this script never mounts or decrypts it.
 # Logs what happened and counts (never file names) to the Windows Application event log,
+# and to the log file below, which Alloy ships to Loki (deepthought-windows in projects),
 # source "scon-vault-sync", and to %LOCALAPPDATA%\scon\logs\vault-sync.log.
 
 $ErrorActionPreference = 'Continue'
@@ -12,11 +13,22 @@ $Source = 'scon-vault-sync'
 $LogDir = Join-Path $env:LOCALAPPDATA 'scon\logs'
 $LogFile = Join-Path $LogDir 'vault-sync.log'
 New-Item -ItemType Directory -Force $LogDir | Out-Null
-if ((Test-Path $LogFile) -and (Get-Item $LogFile).Length -gt 5MB) { Move-Item -Force $LogFile "$LogFile.1" }
+try { if ((Test-Path $LogFile) -and (Get-Item $LogFile).Length -gt 5MB) { Move-Item -Force $LogFile "$LogFile.1" -ErrorAction Stop } } catch {}
 
 function Log([string]$level, [string]$msg) {
     $line = "{0} {1} {2}" -f (Get-Date -Format s), $level, $msg
-    Add-Content -Path $LogFile -Value $line
+    # Shared open: Alloy keeps the file open while it tails it, and Add-Content
+    # (which wants the file to itself) failed there on 2026-12-11. Retry briefly;
+    # a lost log line never stops the sync.
+    $bytes = [Text.Encoding]::UTF8.GetBytes($line + "`r`n")
+    $share = [IO.FileShare]::ReadWrite -bor [IO.FileShare]::Delete
+    for ($i = 1; $i -le 10; $i++) {
+        try {
+            $fs = [IO.File]::Open($LogFile, [IO.FileMode]::Append, [IO.FileAccess]::Write, $share)
+            try { $fs.Write($bytes, 0, $bytes.Length) } finally { $fs.Dispose() }
+            break
+        } catch { Start-Sleep -Milliseconds 200 }
+    }
     $type = @{ info = 'Information'; warn = 'Warning'; error = 'Error' }[$level]
     try { Write-EventLog -LogName Application -Source $Source -EventId 1000 -EntryType $type -Message $msg } catch {}
 }
