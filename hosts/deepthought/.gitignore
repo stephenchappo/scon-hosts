@@ -74,3 +74,8 @@
 # only, never values).
 !host-config/
 !host-config/**
+
+# --- Windows install (added 2026-12-02) ---------------------------------------
+# Deepthought runs Windows since 2026-12-01. Hand-authored scripts for it only.
+!windows/
+!windows/**
