@@ -30,7 +30,7 @@ DigitalOcean `sfo3`, Basic `s-2vcpu-4gb` (2 vCPU, 4 GB, 80 GB) with weekly backu
 | `install.sh` | On eddie: ntfy up and served on 443, watchdog timer on. Idempotent |
 | `services/ntfy/` | ntfy v2.11.0, localhost:8491, published by `tailscale serve` |
 | `services/alloy/` | Grafana Alloy in Docker: the journal (Tailscale SSH sessions included) to Loki on Trillian, tailnet :10451. `base.alloy` is a copy from `projects/homelab-logging` |
-| `services/watchdog/` | Every 5 min: Homepage, Loki `/ready` (via Trillian's tailnet-only `:10451`), Trillian and Deepthought online. Pushes "Down"/"Back" after two failures |
+| `services/watchdog/` | Every 5 min: Homepage, Loki `/ready` (via Trillian's tailnet-only `:10451`), Trillian and Deepthought online, and the alert dead-man's switch: a loki-alerts heartbeat on ntfy topic `homelab-heartbeat` in the last 35 min, and a 21:00 digest on `homelab` in the last 25 h. Pushes "Down"/"Back" after two failures |
 
 ## First build
 
